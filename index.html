@@ -79,6 +79,32 @@ a{color:#C9AD78;text-decoration:none;transition:color .4s}a:hover{color:#E8D3A6}
 .cur,.curdot{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}.stp{position:static;opacity:1}.draw path,.draw circle,.draw line{stroke-dashoffset:0}.pre text{stroke-dashoffset:0;fill-opacity:1}.preLogo{clip-path:none;opacity:1}}
 @media (max-width:760px){.wrap{padding:0 20px}.hidem{display:none!important}}
+
+@supports (animation-timeline:view()){
+.zs{view-timeline:--zs block;height:320vh;position:relative;border-top:1px solid #221F1B}
+.zs .zp{position:sticky;top:0;height:100vh;overflow:clip;background:#000}
+.zs .zi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 62%;animation:zbig linear both;animation-timeline:--zs;animation-range:entry 30% exit 20%}
+@keyframes zbig{0%{transform:scale(1);filter:brightness(.5)}45%{filter:brightness(1)}100%{transform:scale(2.3);filter:brightness(1.15)}}
+.zs .zv{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 30%,#0B0A09 100%);animation:zvig linear both;animation-timeline:--zs;animation-range:entry 30% exit 20%}
+@keyframes zvig{0%{opacity:1}50%{opacity:.35}100%{opacity:.9}}
+.zs .z1{animation:zt1 linear both;animation-timeline:--zs;animation-range:entry 30% cover 55%}
+@keyframes zt1{0%{opacity:0;letter-spacing:.6em;transform:translateY(30px)}35%{opacity:1;letter-spacing:.3em;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-60px) scale(1.2)}}
+.zs .z2{animation:zt2 linear both;animation-timeline:--zs;animation-range:cover 45% exit 25%}
+@keyframes zt2{0%{opacity:0;clip-path:inset(0 0 100% 0)}40%,80%{opacity:1;clip-path:inset(0)}100%{opacity:0}}
+.tile3d{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;will-change:transform}
+.bgrid>*{animation:bin linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+@keyframes bin{from{opacity:0;transform:translateY(60px) rotateX(18deg) scale(.96)}to{opacity:1;transform:none}}
+}
+.zs{min-height:100vh}
+.zs .zp{position:sticky;top:0;height:100vh;overflow:clip}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#221F1B;border:1px solid #221F1B;perspective:1200px}
+@media(max-width:900px){.bgrid{grid-template-columns:repeat(2,1fr)}}
+.bt{background:#0B0A09;padding:46px 26px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;position:relative;overflow:clip;transition:background .5s,color .5s}
+.bt:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(201,173,120,.16) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s}
+.bt:hover:before{transform:translateX(120%)}.bt:hover{background:#12100D}.bt:hover .bn{color:#C9AD78;letter-spacing:.14em}
+.bn{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,2.2vw,34px);color:#F2EDE4;transition:color .5s,letter-spacing .6s;letter-spacing:.06em;line-height:1.1}
+.bm{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.2em;color:#8C867C;text-transform:uppercase}
+.bt.in .bn{color:#C9AD78;font-style:italic}
 </style>
 </helmet>
 <div onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}" style="font-family:Jost,system-ui,sans-serif;color:#F2EDE4;background:#0B0A09;font-weight:300;position:relative;overflow-x:clip">
@@ -129,6 +155,13 @@ a{color:#C9AD78;text-decoration:none;transition:color .4s}a:hover{color:#E8D3A6}
 <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><span class="mono" style="color:#8C867C;font-size:9.5px">[City] · Est. [Year]</span><span class="mono" style="color:#8C867C;font-size:9.5px">Sealed · Authentic · Decants available</span></div>
 </div>
 </section>
+
+<section class="zs" aria-label="The craft"><div class="zp">
+<img class="zi" src="assets/2093190816787173ee1f8d095423ac8a.jpg" alt="Macro of a gold cap on a glass flacon">
+<div class="zv"></div>
+<div class="z1" style="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;opacity:0;padding:0 24px"><div class="mono" style="color:#C9AD78;font-size:11px;letter-spacing:.4em;margin-bottom:22px">THE CRAFT</div><div class="serif" style="font-size:clamp(44px,7vw,110px);font-weight:300;line-height:1;color:#F2EDE4">Every facet,<br><i style="color:#C9AD78">polished by hand</i></div></div>
+<div class="z2" style="position:absolute;left:0;right:0;bottom:12%;text-align:center;opacity:0;padding:0 24px"><div class="serif" style="font-size:clamp(26px,3vw,46px);font-weight:300;font-style:italic;color:#F2EDE4">Lead-free crystal · solid brass cap · sealed by hand</div></div>
+</div></section>
 
 <section aria-hidden="true" style="padding:70px 0 40px;overflow:clip;border-bottom:1px solid #221F1B">
 <div ref="{{mq1Ref}}" class="serif" style="white-space:nowrap;display:flex;width:max-content;font-size:clamp(80px,11vw,170px);line-height:1;font-weight:300;color:transparent;-webkit-text-stroke:1px rgba(201,173,120,.55);will-change:transform"><span>Oud · Santal · Rose · Bergamot · Amber · Musk · Vetiver · Saffron ·&nbsp;</span><span>Oud · Santal · Rose · Bergamot · Amber · Musk · Vetiver · Saffron ·&nbsp;</span></div>
@@ -307,6 +340,41 @@ a{color:#C9AD78;text-decoration:none;transition:color .4s}a:hover{color:#E8D3A6}
 </a>
 </sc-for>
 </div>
+</section>
+
+<section id="maisons" class="wrap" style="padding-top:140px;padding-bottom:140px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px"><div><div class="mono" style="color:#C9AD78;font-size:11px;letter-spacing:.3em;margin-bottom:18px">LES MAISONS</div><h2 class="serif kin" style="font-size:clamp(40px,5vw,78px);font-weight:300;line-height:1.02;margin:0;color:#F2EDE4">Houses we <i style="color:#C9AD78">carry</i> &amp; our own</h2></div><p class="rv" style="max-width:380px;color:#8C867C;font-size:14px;line-height:1.7;margin:0">Icons of French perfumery, niche ateliers and the great oud houses of the Gulf — beside FR's own in-house lines.</p></div>
+<div class="bgrid">
+<a class="bt tile3d" href="#shop"><span class="bm">Paris</span><span class="bn">Chanel</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Paris</span><span class="bn">Dior</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">New York</span><span class="bn">Tom Ford</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">London · Paris</span><span class="bn">Creed</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Paris</span><span class="bn">Hermès</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Paris</span><span class="bn">Guerlain</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Paris</span><span class="bn">Yves Saint Laurent</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Paris</span><span class="bn">Giorgio Armani</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Paris</span><span class="bn">Maison Francis Kurkdjian</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Stockholm</span><span class="bn">Byredo</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">New York</span><span class="bn">Le Labo</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">London</span><span class="bn">Jo Malone London</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Muscat</span><span class="bn">Amouage</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Turin</span><span class="bn">Xerjoff</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Paris</span><span class="bn">Initio</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Paris</span><span class="bn">Parfums de Marly</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">London</span><span class="bn">Penhaligon's</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">London</span><span class="bn">Roja Parfums</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">London</span><span class="bn">Clive Christian</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Mumbai · Dubai</span><span class="bn">Ajmal</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Dubai</span><span class="bn">Lattafa</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Dubai</span><span class="bn">Rasasi</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Dubai</span><span class="bn">Swiss Arabian</span></a>
+<a class="bt tile3d" href="#shop"><span class="bm">Riyadh</span><span class="bn">Arabian Oud</span></a>
+<a class="bt in tile3d" href="#collection"><span class="bm">House line</span><span class="bn">FR Signature</span></a>
+<a class="bt in tile3d" href="#collection"><span class="bm">Limited batches</span><span class="bn">FR Atelier</span></a>
+<a class="bt in tile3d" href="#collection"><span class="bm">Oud collection</span><span class="bn">FR Oud Royale</span></a>
+<a class="bt in tile3d" href="#collection"><span class="bm">Decants &amp; minis</span><span class="bn">FR Discovery</span></a>
+</div>
+<div class="mono" style="margin-top:22px;color:#5E5850;font-size:9.5px;letter-spacing:.14em">BRAND NAMES SHOWN AS TEXT ONLY · CONFIRM AUTHORISED-DEALER STATUS BEFORE LAUNCH</div>
 </section>
 
 <section aria-label="Houses we carry" style="border-top:1px solid #221F1B;border-bottom:1px solid #221F1B;padding:44px 0;overflow:clip">
@@ -507,6 +575,9 @@ class Component extends DCLogic {
       if (this.R.cur) this.R.cur.style.transform = 'translate3d(' + this.cx + 'px,' + this.cy + 'px,0)';
       if (this.R.dot) this.R.dot.style.transform = 'translate3d(' + this.mx + 'px,' + this.my + 'px,0)';
       const lv = this.lenis ? this.lenis.velocity : this.vel; const base = this.reduce ? 0 : 0.5; const sp = base + Math.min(Math.abs(lv) * 0.25, 14);
+
+      if(!this._tilt){this._tilt=1;document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('.tile3d');document.querySelectorAll('.tile3d[data-t]').forEach(n=>{if(n!==t){n.style.setProperty('--rx','0deg');n.style.setProperty('--ry','0deg');n.removeAttribute('data-t');}});if(!t)return;const r=t.getBoundingClientRect();t.setAttribute('data-t','1');t.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*14)+'deg');t.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5)*14)+'deg');},{passive:true});}
+      if(!this.reduce){this._sk=(this._sk||0)*0.85+Math.max(-6,Math.min(6,lv*0.05))*0.15;document.querySelectorAll('.famgrid,.bgrid').forEach(n=>n.style.transform='skewY('+this._sk.toFixed(2)+'deg)');}
       [this.R.mq1, this.R.mq2, this.R.mq3].forEach((el, i) => { if (!el) return; const w = el.scrollWidth / 2; const s = (i === 1 ? -1 : 1) * this.dir; this.mqX[i] -= sp * s * (i === 2 ? 0.6 : 1); if (this.mqX[i] <= -w) this.mqX[i] += w; if (this.mqX[i] > 0) this.mqX[i] -= w; el.style.transform = 'translate3d(' + this.mqX[i] + 'px,0,0)'; });
       const pin = this.R.storyPin; if (pin && pin.parentElement) { const r = pin.parentElement.getBoundingClientRect(); const span = Math.max(1, r.height - Math.min(innerHeight, 900)); const p = Math.max(0, Math.min(1, -r.top / span)); this.storyP = p; const ch = p < 0.34 ? 0 : p < 0.67 ? 1 : 2; if (ch !== this.ch) { this.ch = ch; pin.setAttribute('data-ch', String(ch)); } if (this.storyV) this.storyV.setProgress(p); if (this.R.glow) { const c = this.mixGlow(p); this.R.glow.style.setProperty('--glow', c); } }
       this.raf = requestAnimationFrame(loop);
