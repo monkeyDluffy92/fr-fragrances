@@ -30,8 +30,20 @@ a{color:#C9AD78;text-decoration:none;transition:color .4s}a:hover{color:#E8D3A6}
 @keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}@keyframes kb{from{transform:scale(1.18)}to{transform:scale(1.03)}}@keyframes rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes ch{from{opacity:0;transform:translateY(60%) rotate(6deg);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}@keyframes draw{to{stroke-dashoffset:0}}@keyframes fillin{to{fill-opacity:1}}@keyframes shim{from{background-position:-200% 0}to{background-position:200% 0}}@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}@keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}@keyframes swap{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes scrolldot{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
 .chr{display:inline-block;animation:ch 1.1s cubic-bezier(.16,1,.3,1) both;will-change:transform}
 .swap{animation:swap .8s cubic-bezier(.16,1,.3,1) both}
-.pre{position:fixed;inset:0;z-index:90;background:#0B0A09;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:transform 1.1s cubic-bezier(.76,0,.24,1)}.pre.done{transform:translateY(-100%);pointer-events:none}
-.preLogo{clip-path:inset(0 0 100% 0);opacity:.2;animation:logoIn 1.7s cubic-bezier(.65,0,.35,1) .15s forwards,logoGlow 2.4s ease-in-out .9s infinite alternate}@keyframes logoIn{to{clip-path:inset(0 0 0 0);opacity:1}}@keyframes logoGlow{from{filter:drop-shadow(0 0 0 rgba(201,173,120,0))}to{filter:drop-shadow(0 0 22px rgba(201,173,120,.45))}}
+.pre{position:fixed;inset:0;z-index:90;overflow:clip;pointer-events:auto}.pre.done{pointer-events:none}
+.pp{position:absolute;left:0;right:0;height:50.3%;background:#0B0A09;transition:transform 1.2s cubic-bezier(.76,0,.24,1) .4s;will-change:transform}.pt{top:0}.pb{bottom:0}
+.pre.done .pt{transform:translate3d(0,-101%,0)}.pre.done .pb{transform:translate3d(0,101%,0)}
+.pseam{position:absolute;left:0;top:50%;width:100%;height:1px;background:linear-gradient(90deg,transparent,#E8CD94,transparent);transform:translateY(-50%) scaleX(0);opacity:0;z-index:3;transition:transform .5s cubic-bezier(.76,0,.24,1),opacity .7s .55s}.pre.done .pseam{transform:translateY(-50%) scaleX(1);opacity:1}
+.pre.done .pseam{animation:seamOut .8s .55s forwards}@keyframes seamOut{to{opacity:0}}
+.pc{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:transform .9s cubic-bezier(.76,0,.24,1),opacity .5s .1s;will-change:transform,opacity}.pre.done .pc{opacity:0;transform:scale(1.14)}
+.pmist{position:absolute;inset:0;z-index:1;overflow:clip}.pmist i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(circle,rgba(212,140,70,.2),transparent 62%);animation:mist 9s ease-in-out infinite alternate;will-change:transform}@keyframes mist{from{transform:translate3d(-8%,6%,0) scale(1)}to{transform:translate3d(10%,-10%,0) scale(1.25)}}
+.pdust{position:absolute;inset:0;z-index:1;overflow:clip}.pdust span{position:absolute;bottom:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#C9AD78;opacity:0;animation:dust var(--d) linear var(--dl) infinite;will-change:transform,opacity}@keyframes dust{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.85}100%{transform:translate3d(var(--dx),-110vh,0);opacity:0}}
+.ptag{color:#C9AD78;font-size:10.5px;letter-spacing:.38em;text-transform:uppercase;opacity:0;animation:tagin 1.4s .9s cubic-bezier(.16,1,.3,1) forwards}@keyframes tagin{from{opacity:0;transform:translateY(14px)}to{opacity:.9;transform:none}}
+.pbar{width:140px;height:1px;background:#2A2622;position:relative;overflow:clip;display:block}.pbar i{position:absolute;inset:0;background:#C9AD78;transform-origin:left;transform:scaleX(0);will-change:transform}
+.pnum{position:absolute;left:clamp(20px,4vw,64px);bottom:clamp(6px,2vh,30px);z-index:2;font-size:clamp(110px,20vw,300px);line-height:.85;font-weight:300;letter-spacing:-.02em;transition:opacity .4s,transform .8s cubic-bezier(.76,0,.24,1)}.pre.done .pnum{opacity:0;transform:translateY(40px)}
+.pn1{color:transparent;-webkit-text-stroke:1px rgba(201,173,120,.35);display:block}.pn2{position:absolute;left:0;top:0;color:#C9AD78;clip-path:inset(100% 0 0 0);will-change:clip-path}
+.hold .heroOut img,.hold .heroTxt *{animation-play-state:paused!important}
+.preLogo{clip-path:inset(0 0 100% 0);opacity:.2;animation:logoIn 1.7s cubic-bezier(.65,0,.35,1) .15s forwards;filter:drop-shadow(0 0 22px rgba(212,140,70,.4))}@keyframes logoIn{to{clip-path:inset(0 0 0 0);opacity:1}}@keyframes logoGlow{from{filter:drop-shadow(0 0 0 rgba(201,173,120,0))}to{filter:drop-shadow(0 0 22px rgba(201,173,120,.45))}}
 .famgrid{grid-template-columns:repeat(5,1fr)}@media (max-width:1180px){.famgrid{grid-template-columns:repeat(3,1fr)}}@media (max-width:760px){.famgrid{grid-template-columns:repeat(2,1fr)}.famgrid .tile{min-height:240px!important;padding:20px!important}}
 .pre text{fill:#C8A97E;fill-opacity:0;stroke:#C8A97E;stroke-width:.7;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.5s cubic-bezier(.65,0,.35,1) .1s forwards,fillin .6s 1.4s forwards}
 .hdr{position:fixed;top:0;left:0;right:0;z-index:45;transition:transform .7s cubic-bezier(.16,1,.3,1),background .5s,border-color .5s,backdrop-filter .5s;border-bottom:1px solid transparent}
@@ -109,7 +121,7 @@ a{color:#C9AD78;text-decoration:none;transition:color .4s}a:hover{color:#E8D3A6}
 .bt.in .bn{color:#C9AD78;font-style:italic}
 </style>
 </helmet>
-<div onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}" style="font-family:Jost,system-ui,sans-serif;color:#F2EDE4;background:#0B0A09;font-weight:300;position:relative;overflow-x:clip">
+<div class="{{rootCls}}" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}" style="font-family:Jost,system-ui,sans-serif;color:#F2EDE4;background:#0B0A09;font-weight:300;position:relative;overflow-x:clip">
 
 <div class="grain" aria-hidden="true"></div>
 <div class="prog" aria-hidden="true"></div>
@@ -117,9 +129,11 @@ a{color:#C9AD78;text-decoration:none;transition:color .4s}a:hover{color:#E8D3A6}
 <div class="curdot" ref="{{dotRef}}" aria-hidden="true"></div>
 
 <div class="{{preCls}}" aria-hidden="true">
-<img class="preLogo" src="assets/0fd1b0bc7f38a19b6d8ba098060b5d01.png" alt="" width="300" style="display:block;width:min(300px,64vw);height:auto">
-<div style="display:flex;align-items:center;gap:18px"><span style="width:120px;height:1px;background:#2A2622;position:relative;overflow:clip;display:block"><i style="position:absolute;inset:0;background:#C8A97E;transform-origin:left;transform:scaleX({{preScale}});transition:transform .2s linear"></i></span><span class="mono" style="color:#C8A97E;width:44px">{{prePct}}%</span></div>
-<span class="mono" style="color:#6E6A63;font-size:9px;letter-spacing:.5em">FR Fragrances · [City]</span>
+<div class="pp pt"></div><div class="pp pb"></div><div class="pseam"></div>
+<div class="pmist"><i style="left:-10vmax;top:5vh"></i><i style="right:-15vmax;bottom:-10vh;animation-delay:-4s"></i><i style="left:30vw;top:30vh;animation-delay:-7s;opacity:.6"></i></div>
+<div class="pdust"><span style="--x:43%;--s:2px;--d:6.6s;--dl:-0.4s;--dx:57px"></span><span style="--x:14%;--s:3px;--d:7.3s;--dl:-7.3s;--dx:-26px"></span><span style="--x:6%;--s:2px;--d:6.7s;--dl:-0.6s;--dx:-57px"></span><span style="--x:72%;--s:4px;--d:5.2s;--dl:-4.5s;--dx:-23px"></span><span style="--x:82%;--s:2px;--d:7.3s;--dl:-3.2s;--dx:-24px"></span><span style="--x:7%;--s:2px;--d:6.2s;--dl:-1.2s;--dx:-50px"></span><span style="--x:75%;--s:3px;--d:7.2s;--dl:-5.5s;--dx:-54px"></span><span style="--x:76%;--s:2px;--d:6.5s;--dl:-4.4s;--dx:-64px"></span><span style="--x:74%;--s:2px;--d:7.5s;--dl:-4.0s;--dx:56px"></span><span style="--x:56%;--s:3px;--d:6.9s;--dl:-7.4s;--dx:12px"></span><span style="--x:40%;--s:2px;--d:8.2s;--dl:-5.6s;--dx:-18px"></span><span style="--x:12%;--s:3px;--d:7.1s;--dl:-7.0s;--dx:34px"></span><span style="--x:38%;--s:2px;--d:5.5s;--dl:-3.3s;--dx:7px"></span><span style="--x:21%;--s:4px;--d:6.7s;--dl:-7.7s;--dx:-61px"></span><span style="--x:73%;--s:3px;--d:6.4s;--dl:-2.8s;--dx:47px"></span><span style="--x:76%;--s:4px;--d:5.3s;--dl:-0.7s;--dx:-11px"></span><span style="--x:62%;--s:2px;--d:5.2s;--dl:-5.6s;--dx:67px"></span><span style="--x:89%;--s:4px;--d:6.1s;--dl:-3.1s;--dx:8px"></span><span style="--x:4%;--s:4px;--d:6.4s;--dl:-4.9s;--dx:46px"></span><span style="--x:9%;--s:2px;--d:8.1s;--dl:-1.0s;--dx:-17px"></span><span style="--x:52%;--s:4px;--d:8.7s;--dl:-4.0s;--dx:-38px"></span><span style="--x:59%;--s:4px;--d:7.2s;--dl:-7.1s;--dx:30px"></span><span style="--x:72%;--s:3px;--d:7.8s;--dl:-7.9s;--dx:17px"></span><span style="--x:31%;--s:2px;--d:5.3s;--dl:-1.2s;--dx:-21px"></span><span style="--x:3%;--s:4px;--d:8.3s;--dl:-1.5s;--dx:-8px"></span><span style="--x:2%;--s:2px;--d:6.7s;--dl:-3.0s;--dx:64px"></span></div>
+<div class="pc"><img class="preLogo" src="assets/0fd1b0bc7f38a19b6d8ba098060b5d01.png" alt="" width="300" style="display:block;width:min(300px,64vw);height:auto"><div class="mono ptag">Oud · Rose · Amber · Musk</div><span class="pbar"><i ref="{preBarRef}"></i></span></div>
+<div class="pnum serif"><span class="pn1" ref="{preN1Ref}">000</span><span class="pn2" ref="{preN2Ref}">000</span></div>
 </div>
 
 <header class="hdr" ref="{{hdrRef}}">
@@ -137,21 +151,21 @@ a{color:#C9AD78;text-decoration:none;transition:color .4s}a:hover{color:#E8D3A6}
 </header>
 
 <section style="position:relative;height:920px;overflow:clip;display:flex;align-items:center">
-<div class="heroOut" style="position:absolute;inset:0"><img src="assets/de52a0b6f1d241fa38bc11d41ebb34aa.jpg" alt="FR Fragrances amber eau de parfum with gold cap on dark stone" style="width:100%;height:100%;object-fit:cover;object-position:70% 50%;animation:kb 6s cubic-bezier(.16,1,.3,1) 1.6s both"></div>
+<div class="heroOut" style="position:absolute;inset:0"><img src="assets/de52a0b6f1d241fa38bc11d41ebb34aa.jpg" alt="FR Fragrances amber eau de parfum with gold cap on dark stone" style="width:100%;height:100%;object-fit:cover;object-position:70% 50%;will-change:transform;animation:kb 6s cubic-bezier(.16,1,.3,1) .1s both"></div>
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,9,.9) 0%,rgba(11,10,9,.5) 40%,rgba(11,10,9,0) 65%)"></div>
 <div class="wrap heroTxt" style="position:relative;width:100%;display:flex;flex-direction:column;gap:30px;padding-top:60px">
-<p class="eyebrow" style="animation:fade 1s 2.2s both">01 — The winter edit · Eau de parfum</p>
+<p class="eyebrow" style="animation:fade 1s .5s both">01 — The winter edit · Eau de parfum</p>
 <h1 class="serif" aria-label="Scent is the memory you wear." style="font-size:clamp(52px,7.4vw,118px);line-height:.98;font-weight:300">
 <sc-for list="{{heroLines}}" as="l" hint-placeholder-count="3"><span aria-hidden="true" style="{{l.style}}"><sc-for list="{{l.chars}}" as="c" hint-placeholder-count="10"><span class="chr" style="{{c.style}}">{{c.c}}</span></sc-for></span></sc-for>
 </h1>
-<span aria-hidden="true" style="display:block;width:120px;height:1px;background:#C9AD78;transform-origin:left;animation:rule 1.2s 3s cubic-bezier(.16,1,.3,1) both"></span>
-<p style="margin:0;max-width:430px;font-size:17px;line-height:1.75;color:#CFC8BC;animation:fade 1.2s 3.1s both">Designer, niche and Arabian perfumery, curated in [CITY]. Every bottle sealed and authentic. Every scent available to try first.</p>
-<div style="display:flex;flex-wrap:wrap;gap:14px;animation:fade 1.2s 3.25s both">
+<span aria-hidden="true" style="display:block;width:120px;height:1px;background:#C9AD78;transform-origin:left;animation:rule 1.2s 1.5s cubic-bezier(.16,1,.3,1) both"></span>
+<p style="margin:0;max-width:430px;font-size:17px;line-height:1.75;color:#CFC8BC;animation:fade 1.2s 1.65s both">Designer, niche and Arabian perfumery, curated in [CITY]. Every bottle sealed and authentic. Every scent available to try first.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;animation:fade 1.2s 1.8s both">
 <a class="btn mag" href="#collection" data-cursor="SHOP" style="background:#C9AD78;color:#14110D;border-color:#C9AD78"><span>Shop the collection <span class="ar">→</span></span></a>
 <button class="btn mag" onClick="{{openFinder}}" data-cursor="BEGIN" style="background:none;color:#F2EDE4"><span>Talk to our AI expert <span class="ar">→</span></span></button>
 </div>
 </div>
-<div class="wrap" style="position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;animation:fade 1s 3.4s both;pointer-events:none">
+<div class="wrap" style="position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;animation:fade 1s 2.1s both;pointer-events:none">
 <div style="display:flex;flex-direction:column;gap:6px"><span class="mono" style="color:#C9AD78">FR-01 · Featured</span><span class="serif" style="font-size:24px;font-style:italic">Oud Al Layl</span><span class="mono" style="color:#8C867C;font-size:9.5px">Eau de parfum · 100 ml · Saffron / Rose / Agarwood</span></div>
 <div aria-hidden="true" style="display:flex;flex-direction:column;align-items:center;gap:10px"><svg width="22" height="34" viewBox="0 0 22 34" fill="none"><rect x="1" y="1" width="20" height="32" rx="10" stroke="#C9AD78" stroke-opacity=".7"></rect><circle cx="11" cy="9" r="2" fill="#C9AD78" style="animation:scrolldot 1.8s cubic-bezier(.16,1,.3,1) infinite"></circle></svg><span class="mono" style="color:#8C867C;font-size:9px;letter-spacing:.4em">Scroll</span></div>
 <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><span class="mono" style="color:#8C867C;font-size:9.5px">[City] · Est. [Year]</span><span class="mono" style="color:#8C867C;font-size:9.5px">Sealed · Authentic · Decants available</span></div>
@@ -555,9 +569,16 @@ class Component extends DCLogic {
   componentDidMount() {
     this._ps = { ...this.state };
     this.alive = true;
-    const t0 = performance.now();
-    const tick = () => { if (!this.alive) return; const p = Math.min(100, Math.round(((performance.now() - t0) / 1700) * 100)); this.setState({ pct: p }); if (p < 100) this.preT = setTimeout(tick, 40); else this.preT = setTimeout(() => this.setState({ loaded: true }), 250); };
-    tick();
+    this.heavy = () => { if (this._hv || !this.alive) return; this._hv = 1; this.initStory(); this.initSmoke(); };
+    { const t0 = performance.now(); let imgOk = false, shown = -1; const R = this.R, ease = (x) => 1 - Math.pow(1 - x, 3);
+      try { const im = new Image(); im.src = 'assets/de52a0b6f1d241fa38bc11d41ebb34aa.jpg'; (im.decode ? im.decode() : Promise.resolve()).then(() => { imgOk = true; }, () => { imgOk = true; }); } catch (e) { imgOk = true; }
+      const MIN = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 200 : 2400;
+      const step = (now) => { if (!this.alive) return; const el = now - t0; let p = ease(Math.min(1, el / MIN)) * 100; if (!imgOk && el < 7000) p = Math.min(p, 92);
+        const n = Math.min(100, Math.floor(p)); if (n !== shown) { shown = n; const t = String(n).padStart(3, '0'); if (R.preN1) R.preN1.textContent = t; if (R.preN2) R.preN2.textContent = t; }
+        if (R.preN2) R.preN2.style.clipPath = 'inset(' + (100 - p) + '% 0 0 0)'; if (R.preBar) R.preBar.style.transform = 'scaleX(' + (p / 100) + ')';
+        if (p >= 99.9) { this.preT = setTimeout(() => { this.setState({ loaded: true }); this.preT2 = setTimeout(() => this.heavy(), 1600); }, 220); return; }
+        this.preRaf = requestAnimationFrame(step); };
+      this.preRaf = requestAnimationFrame(step); }
     const clk = () => { try { this.setState({ clock: new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }) }); } catch (e) {} };
     clk(); this.clockT = setInterval(clk, 30000);
     this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -615,11 +636,10 @@ class Component extends DCLogic {
     };
     this.raf = requestAnimationFrame(loop);
     setTimeout(() => { document.querySelectorAll('img.lz').forEach((i) => { if (i.complete && i.naturalWidth) i.classList.add('in'); }); }, 60);
-    this.initStory(); this.initSmoke();
   }
 
   componentWillUnmount() {
-    this.alive = false; clearTimeout(this.preT); clearInterval(this.clockT); cancelAnimationFrame(this.raf);
+    this.alive = false; clearTimeout(this.preT); clearTimeout(this.preT2); cancelAnimationFrame(this.preRaf); clearInterval(this.clockT); cancelAnimationFrame(this.raf);
     window.removeEventListener('scroll', this.onScroll);
     try { if (this.gt && window.gsap) window.gsap.ticker.remove(this.gt); if (window.ScrollTrigger) window.ScrollTrigger.getAll().forEach((s) => s.kill()); if (this.lenis) this.lenis.destroy(); } catch (e) {}
     [this.storyV, this.qv, this.arv, this.smoke].forEach((v) => v && v.dispose());
@@ -762,7 +782,7 @@ class Component extends DCLogic {
     const chip = (on) => 'chip' + (on ? ' on' : '');
     const lines = [['Scent is the', ''], ['memory you', ''], ['wear.', 'font-style:italic;color:#D6B270']];
     let k = 0;
-    const heroLines = lines.map((l) => ({ style: 'display:block;overflow:clip;padding-bottom:.08em;' + l[1], chars: l[0].split('').map((c) => ({ c: c === ' ' ? ' ' : c, style: 'animation-delay:' + (2.15 + 0.035 * (k++)).toFixed(3) + 's' })) }));
+    const heroLines = lines.map((l) => ({ style: 'display:block;overflow:clip;padding-bottom:.08em;' + l[1], chars: l[0].split('').map((c) => ({ c: c === ' ' ? ' ' : c, style: 'animation-delay:' + (0.6 + 0.04 * (k++)).toFixed(3) + 's' })) }));
     const sizeL = ['50 ml', '100 ml'];
     const products = P.map((p, i) => { const match = (S.night ? 'night' : 'day') === p.mode; return { ...p, idx: '0' + (i + 1) + ' / 04', offset: '0px', dim: 1, match, modeTag: S.night ? 'Night' : 'Day', priceLabel: fmt(p.price[S.sizes[i]]), sizes: sizeL.map((l, j) => ({ label: l, cls: chip(S.sizes[i] === j), pick: () => { const s = S.sizes.slice(); s[i] = j; this.setState({ sizes: s }); } })), add: () => this.addToBag(i, S.sizes[i]), quick: () => this.setState({ quick: i, qSize: S.sizes[i] }) }; });
     const ordered = products.slice().sort((a, b) => (b.match ? 1 : 0) - (a.match ? 1 : 0));
@@ -801,7 +821,7 @@ class Component extends DCLogic {
       onMove: (e) => this.onMove(e), onLeave: () => { if (this.R.cur) this.R.cur.classList.add('off'); },
       curRef: ref('cur'), curLabelRef: ref('curLabel'), dotRef: ref('dot'), hdrRef: ref('hdr'), mq1Ref: ref('mq1'), mq2Ref: ref('mq2'), mq3Ref: ref('mq3'), storyPinRef: ref('storyPin'), glowRef: ref('glow'), storyCanvasRef: ref('story'), smokeRef: ref('smoke'), qvCanvasRef: ref('qv'), arCanvasRef: ref('ar'),
       imgIn: (e) => e.currentTarget.classList.add('in'),
-      preCls: 'pre' + (S.loaded ? ' done' : ''), prePct: String(S.pct).padStart(3, '0'), preScale: (S.pct / 100).toFixed(2),
+      preCls: 'pre' + (S.loaded ? ' done' : ''), rootCls: S.loaded ? '' : 'hold', preBarRef: ref('preBar'), preN1Ref: ref('preN1'), preN2Ref: ref('preN2'),
       heroLines,
       soundOn: S.sound, soundLabel: S.sound ? 'Mute ambient sound' : 'Play ambient sound', soundText: S.sound ? 'Sound on' : 'Sound off', soundCursor: S.sound ? 'MUTE' : 'LISTEN', toggleSound: () => this.toggleSound(),
       eqBars: [0, 1, 2, 3].map((i) => ({ style: 'display:block;width:2px;background:#C9AD78;transition:height .4s;height:' + (S.sound ? [10, 14, 7, 12][i] : 3) + 'px' })),
