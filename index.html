@@ -32,6 +32,7 @@ a{color:#C9AD78;text-decoration:none;transition:color .4s}a:hover{color:#E8D3A6}
 .swap{animation:swap .8s cubic-bezier(.16,1,.3,1) both}
 .pre{position:fixed;inset:0;z-index:90;background:#0B0A09;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:transform 1.1s cubic-bezier(.76,0,.24,1)}.pre.done{transform:translateY(-100%);pointer-events:none}
 .preLogo{clip-path:inset(0 0 100% 0);opacity:.2;animation:logoIn 1.7s cubic-bezier(.65,0,.35,1) .15s forwards,logoGlow 2.4s ease-in-out .9s infinite alternate}@keyframes logoIn{to{clip-path:inset(0 0 0 0);opacity:1}}@keyframes logoGlow{from{filter:drop-shadow(0 0 0 rgba(201,173,120,0))}to{filter:drop-shadow(0 0 22px rgba(201,173,120,.45))}}
+.famgrid{grid-template-columns:repeat(5,1fr)}@media (max-width:1180px){.famgrid{grid-template-columns:repeat(3,1fr)}}@media (max-width:760px){.famgrid{grid-template-columns:repeat(2,1fr)}.famgrid .tile{min-height:240px!important;padding:20px!important}}
 .pre text{fill:#C8A97E;fill-opacity:0;stroke:#C8A97E;stroke-width:.7;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.5s cubic-bezier(.65,0,.35,1) .1s forwards,fillin .6s 1.4s forwards}
 .hdr{position:fixed;top:0;left:0;right:0;z-index:45;transition:transform .7s cubic-bezier(.16,1,.3,1),background .5s,border-color .5s,backdrop-filter .5s;border-bottom:1px solid transparent}
 .hdr.solid{background:rgba(11,10,9,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:rgba(244,239,230,.12)}.hdr.hide{transform:translateY(-100%)}
@@ -142,8 +143,8 @@ a{color:#C9AD78;text-decoration:none;transition:color .4s}a:hover{color:#E8D3A6}
 <div style="display:flex;flex-direction:column;gap:18px"><p class="eyebrow">02 — Shop by scent family</p><h2 class="serif kin" style="font-size:clamp(40px,4.6vw,68px);line-height:1.02">What do you want<br><em style="color:#D6B270">to smell like?</em></h2></div>
 <p style="margin:0;max-width:360px;color:#A39E94;line-height:1.7;font-size:15px">Start from the ingredients you love. Every family below is in stock, in full bottles and decants.</p>
 </div>
-<div class="rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));border-top:1px solid #2A2622;border-left:1px solid #2A2622">
-<sc-for list="{{families}}" as="f" hint-placeholder-count="8">
+<div class="rv famgrid" style="display:grid;border-top:1px solid #2A2622;border-left:1px solid #2A2622">
+<sc-for list="{{families}}" as="f" hint-placeholder-count="9">
 <a href="#collection" class="tile sk" data-cursor="SMELL" style="position:relative;overflow:clip;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:320px;box-sizing:border-box;color:#F2EDE4;border-right:1px solid #2A2622;border-bottom:1px solid #2A2622">
 <img class="timg lz" onLoad="{{imgIn}}" src="{{f.img}}" alt="{{f.alt}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,10,9,.94) 12%,rgba(11,10,9,.35) 55%,rgba(11,10,9,.1) 100%)"></span>
@@ -154,6 +155,7 @@ a{color:#C9AD78;text-decoration:none;transition:color .4s}a:hover{color:#E8D3A6}
 <span class="mono" style="position:relative;color:#C9AD78;font-size:9.5px;padding-top:10px;border-top:1px solid rgba(242,237,228,.14)">[N] fragrances · decants available</span>
 </a>
 </sc-for>
+<a href="#collection" class="tile" data-cursor="EXPLORE" style="position:relative;overflow:clip;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-height:320px;box-sizing:border-box;color:#F2EDE4;border-right:1px solid #2A2622;border-bottom:1px solid #2A2622;background:radial-gradient(80% 70% at 30% 20%,rgba(201,173,120,.16),transparent 70%),#100E0C"><span class="mono" style="position:absolute;top:22px;left:28px;color:#BDB6AA">10</span><span class="arr" style="position:absolute;top:18px;right:26px;color:#C9AD78;font-size:20px">→</span><span style="width:44px;height:44px;border:1px solid #C9AD78;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C9AD78;font-size:22px" aria-hidden="true">+</span><span class="serif nm" style="font-size:36px;line-height:1.05">All<br>families</span><span class="mono" style="color:#C9AD78">Browse every scent →</span></a>
 </div>
 </div>
 </section>
@@ -703,10 +705,11 @@ class Component extends DCLogic {
         { no: '02', name: 'Citrus', img: 'assets/de2bbf8564dbc4a5208cc275300def65.jpg', alt: 'Sliced oranges, lemons and grapefruit', notes: 'Bergamot, neroli, yuzu' },
         { no: '03', name: 'Floral', img: 'assets/c7129bb2227d960fee6bc04112403941.jpg', alt: 'Deep red roses', notes: 'Rose, jasmine, tuberose' },
         { no: '04', name: 'Woody', img: 'assets/f8c50c7c663b6166ecac648cf61e04e8.jpg', alt: 'Cut wood rounds', notes: 'Sandalwood, cedar, vetiver' },
-        { no: '05', name: 'Oud', img: 'assets/b329d9f5b8ac47e928b54ba775b52166.jpg', alt: 'Incense smoke curling on black', notes: 'Agarwood, saffron, leather' },
+        { no: '05', name: 'Oud', img: 'assets/b329d9f5b8ac47e928b54ba775b52166.jpg', alt: 'Incense smoke curling on black', notes: 'Agarwood, saffron, incense' },
         { no: '06', name: 'Amber', img: 'assets/afebf0b478d379bfe3b52f51548905d2.jpg', alt: 'Golden honey dripping from a dipper', notes: 'Vanilla, benzoin, labdanum' },
         { no: '07', name: 'Musk', img: 'assets/8987b98863e46c584f72b9d351164dc6.jpg', alt: 'White cotton bolls on the stem', notes: 'White musk, iris, cashmere' },
-        { no: '08', name: 'Spicy', img: 'assets/4ca221ebdb83aed02d7189e085751511.jpg', alt: 'Cinnamon sticks and ground cinnamon', notes: 'Cardamom, pink pepper, clove' }
+        { no: '08', name: 'Spicy', img: 'assets/4ca221ebdb83aed02d7189e085751511.jpg', alt: 'Cinnamon sticks and ground cinnamon', notes: 'Cardamom, pink pepper, clove' },
+        { no: '09', name: 'Leather', img: 'assets/fam_leather.jpg', alt: 'Close-up of rich brown leather grain', notes: 'Suede, tobacco, birch tar' }
       ],
       tiers, note, noteBars,
       products: ordered, night: S.night, modeCls: 'sw' + (S.night ? ' on' : ''), toggleMode: () => this.setState({ night: !S.night }), dayColor: S.night ? '#6E6A63' : '#C9AD78', nightColor: S.night ? '#C9AD78' : '#6E6A63', modeHint: S.night ? 'Showing evening & festive picks first' : 'Showing daytime picks first',
