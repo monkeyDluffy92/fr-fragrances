@@ -44,7 +44,6 @@ a{color:#C9AD78;text-decoration:none;transition:color .4s}a:hover{color:#E8D3A6}
 .pn1{color:transparent;-webkit-text-stroke:1px rgba(201,173,120,.35);display:block}.pn2{position:absolute;left:0;top:0;color:#C9AD78;clip-path:inset(100% 0 0 0);will-change:clip-path}
 .hold .heroTxt *,.hold .hseg i{animation-play-state:paused!important}.hold .hbgi{transform:scale(1.15)!important}
 .preLogo{clip-path:inset(0 0 100% 0);opacity:.2;animation:logoIn 1.7s cubic-bezier(.65,0,.35,1) .15s forwards;filter:drop-shadow(0 0 22px rgba(212,140,70,.4))}@keyframes logoIn{to{clip-path:inset(0 0 0 0);opacity:1}}@keyframes logoGlow{from{filter:drop-shadow(0 0 0 rgba(201,173,120,0))}to{filter:drop-shadow(0 0 22px rgba(201,173,120,.45))}}
-.famgrid{grid-template-columns:repeat(5,1fr)}@media (max-width:1180px){.famgrid{grid-template-columns:repeat(3,1fr)}}@media (max-width:760px){.famgrid{grid-template-columns:repeat(2,1fr)}.famgrid .tile{min-height:240px!important;padding:20px!important}}
 .pre text{fill:#C8A97E;fill-opacity:0;stroke:#C8A97E;stroke-width:.7;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.5s cubic-bezier(.65,0,.35,1) .1s forwards,fillin .6s 1.4s forwards}
 .hdr{position:fixed;top:0;left:0;right:0;z-index:45;transition:transform .7s cubic-bezier(.16,1,.3,1),background .5s,border-color .5s,backdrop-filter .5s;border-bottom:1px solid transparent}
 .hdr.solid{background:rgba(11,10,9,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:rgba(244,239,230,.12)}.hdr.hide{transform:translateY(-100%)}
@@ -128,6 +127,26 @@ a{color:#C9AD78;text-decoration:none;transition:color .4s}a:hover{color:#E8D3A6}
 .hnav{display:flex;align-items:center;gap:18px;pointer-events:auto}.hnav button{background:none;border:0;color:#F2EDE4;cursor:pointer;font-size:18px;padding:8px;transition:color .3s,transform .3s}.hnav button:hover{color:#C9AD78}
 .hseg{padding:12px 0!important;display:block}.hseg .bar{display:block;position:relative;width:44px;height:2px;background:rgba(242,237,228,.22);overflow:clip}.hseg i{position:absolute;inset:0;background:#C9AD78;transform-origin:left;transform:scaleX(0)}.hseg.pass i{transform:scaleX(1)}.hseg.on i{animation:hfill 6.5s linear forwards}@keyframes hfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}.hp.pz .hseg i{animation-play-state:paused}
 @media(max-width:900px){.hbt{width:100vw;right:0;top:auto;bottom:70px;height:42%;align-items:flex-end}.hbi{height:min(38vh,360px)}.hgw{font-size:34vw;top:62%}.hseg .bar{width:26px}.hcue,.hinf{display:none!important}.hsh{background:linear-gradient(180deg,rgba(11,10,9,.9) 0%,rgba(11,10,9,.72) 50%,rgba(11,10,9,.1) 100%)!important}.hsl{align-items:flex-start}.hsl>.hc:not(.hinf){padding-top:128px!important}.hsl[data-i="0"] .hbgi{object-position:76% 50%}}
+.acc{display:flex;gap:6px;height:clamp(540px,80vh,780px)}
+.ap{position:relative;flex:1 1 0;min-width:0;overflow:clip;display:block;color:#F2EDE4;background:#0B0A09;border:1px solid #221F1B;transition:flex-grow .9s cubic-bezier(.16,1,.3,1),border-color .5s;opacity:0;transform:translateY(46px)}
+.acc.in .ap{opacity:1;transform:none;transition:flex-grow .9s cubic-bezier(.16,1,.3,1),border-color .5s,opacity .9s,transform 1.1s cubic-bezier(.16,1,.3,1)}
+.acc.in .ap:nth-child(1){transition-delay:0s,0s,.0s,.0s}.acc.in .ap:nth-child(2){transition-delay:0s,0s,.07s,.07s}.acc.in .ap:nth-child(3){transition-delay:0s,0s,.14s,.14s}.acc.in .ap:nth-child(4){transition-delay:0s,0s,.21s,.21s}.acc.in .ap:nth-child(5){transition-delay:0s,0s,.28s,.28s}.acc.in .ap:nth-child(6){transition-delay:0s,0s,.35s,.35s}.acc.in .ap:nth-child(7){transition-delay:0s,0s,.42s,.42s}.acc.in .ap:nth-child(8){transition-delay:0s,0s,.49s,.49s}.acc.in .ap:nth-child(9){transition-delay:0s,0s,.56s,.56s}.acc.in .ap:nth-child(10){transition-delay:0s,0s,.63s,.63s}
+.apimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.75) brightness(.62);transform:scale(1.14);transition:filter 1s,transform 1.4s cubic-bezier(.16,1,.3,1)}
+.apsh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,10,9,.92) 8%,rgba(11,10,9,.15) 60%,rgba(11,10,9,.35) 100%);transition:opacity .8s}
+.apno{position:absolute;top:20px;left:20px;color:#BDB6AA;font-size:10px;letter-spacing:.2em;z-index:2}
+.apv{position:absolute;left:50%;bottom:26px;z-index:2;font-size:26px;letter-spacing:.06em;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);white-space:nowrap;transition:opacity .4s}
+.apc{position:absolute;left:0;bottom:0;width:min(460px,100%);padding:0 34px 34px;z-index:2;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(24px);transition:opacity .4s,transform .5s}
+.apk{color:#C9AD78;font-size:10px;letter-spacing:.24em;text-transform:uppercase}.apn{font-size:clamp(40px,4.4vw,72px);line-height:1;font-weight:300}.apt{font-size:15px;color:#CFC8BC;line-height:1.6}.apb{margin-top:10px;color:#C9AD78;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;padding-top:14px;border-top:1px solid rgba(242,237,228,.2)}.apb .ar{display:inline-block;transition:transform .4s}
+.ap:before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:#C9AD78;transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.16,1,.3,1);z-index:3}
+.acc:not(:hover) .ap:nth-child(3),.acc .ap:hover,.acc .ap.on{flex-grow:6.5;border-color:#3A332A}
+.acc:hover .ap.on:not(:hover){flex-grow:1}
+.acc:not(:hover) .ap:nth-child(3) .apimg,.ap:hover .apimg,.ap.on .apimg{filter:none;transform:scale(1)}
+.acc:not(:hover) .ap:nth-child(3) .apc,.ap:hover .apc,.ap.on .apc{opacity:1;transform:none;transition:opacity .6s .35s,transform .8s .35s cubic-bezier(.16,1,.3,1)}
+.acc:not(:hover) .ap:nth-child(3) .apv,.ap:hover .apv,.ap.on .apv{opacity:0}
+.acc:not(:hover) .ap:nth-child(3):before,.ap:hover:before,.ap.on:before{transform:scaleX(1)}
+.ap:hover .apb .ar{transform:translateX(6px)}
+.acc:hover .ap.on:not(:hover) .apimg{filter:grayscale(.9) brightness(.5);transform:scale(1.14)}.acc:hover .ap.on:not(:hover) .apc{opacity:0}.acc:hover .ap.on:not(:hover) .apv{opacity:1}.acc:hover .ap.on:not(:hover):before{transform:scaleX(0)}
+@media(max-width:900px){.acc{flex-direction:column;height:min(150vw,820px)}.apv{writing-mode:horizontal-tb;transform:none;left:60px;bottom:auto;top:50%;margin-top:-16px;font-size:22px}.apc{padding:0 22px 22px;width:100%}.apno{top:50%;margin-top:-6px}.apt{font-size:13px}.apn{font-size:38px}.acc:not(:hover) .ap:nth-child(3) .apno,.ap.on .apno,.ap:hover .apno{top:14px;margin-top:0}.apk{display:none}.apb{margin-top:4px;padding-top:10px}}
 .cur,.curdot{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}.stp{position:static;opacity:1}.draw path,.draw circle,.draw line{stroke-dashoffset:0}.pre text{stroke-dashoffset:0;fill-opacity:1}.preLogo{clip-path:none;opacity:1}}
 @media (max-width:760px){.wrap{padding:0 20px}.hidem{display:none!important}}
@@ -249,19 +268,22 @@ a{color:#C9AD78;text-decoration:none;transition:color .4s}a:hover{color:#E8D3A6}
 <div style="display:flex;flex-direction:column;gap:18px"><p class="eyebrow">02 — Shop by scent family</p><h2 class="serif sp" style="font-size:clamp(40px,4.6vw,68px);line-height:1.02"><span class="w"><span class="wi" style="--i:0">What</span></span> <span class="w"><span class="wi" style="--i:1">do</span></span> <span class="w"><span class="wi" style="--i:2">you</span></span> <span class="w"><span class="wi" style="--i:3">want</span></span><br><em style="color:#D6B270"><span class="w"><span class="wi" style="--i:4">to</span></span> <span class="w"><span class="wi" style="--i:5">smell</span></span> <span class="w"><span class="wi" style="--i:6">like?</span></span></em></h2></div>
 <p style="margin:0;max-width:360px;color:#A39E94;line-height:1.7;font-size:15px">Start from the ingredients you love. Every family below is in stock, in full bottles and decants.</p>
 </div>
-<div class="rv famgrid" style="display:grid;border-top:1px solid #2A2622;border-left:1px solid #2A2622">
+<div class="acc sp" role="list">
 <sc-for list="{{families}}" as="f" hint-placeholder-count="9">
-<a href="#collection" class="tile sk" data-cursor="SMELL" style="position:relative;overflow:clip;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:320px;box-sizing:border-box;color:#F2EDE4;border-right:1px solid #2A2622;border-bottom:1px solid #2A2622">
-<img class="timg lz" onLoad="{{imgIn}}" src="{{f.img}}" alt="{{f.alt}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-<span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,10,9,.94) 12%,rgba(11,10,9,.35) 55%,rgba(11,10,9,.1) 100%)"></span>
-<span class="mono" style="position:absolute;top:22px;left:28px;color:#BDB6AA">{{f.no}}</span>
-<span class="arr" style="position:absolute;top:18px;right:26px;color:#C9AD78;font-size:20px">→</span>
-<span class="serif nm" style="position:relative;font-size:36px">{{f.name}}</span>
-<span style="position:relative;font-size:14px;line-height:1.6;color:#BDB6AA">{{f.notes}}</span>
-<span class="mono" style="position:relative;color:#C9AD78;font-size:9.5px;padding-top:10px;border-top:1px solid rgba(242,237,228,.14)">[N] fragrances · decants available</span>
+<a href="#collection" role="listitem" class="ap" data-cursor="SMELL" aria-label="{{f.name}} — {{f.notes}}">
+<img class="apimg" src="{{f.img}}" alt="{{f.alt}}" loading="lazy">
+<span class="apsh" aria-hidden="true"></span>
+<span class="mono apno">{{f.no}}</span>
+<span class="serif apv" aria-hidden="true">{{f.name}}</span>
+<span class="apc"><span class="mono apk">Family {{f.no}} · Notes</span><span class="serif apn">{{f.name}}</span><span class="apt">{{f.notes}}</span><span class="apb mono">Explore {{f.name}} <span class="ar">→</span></span></span>
 </a>
 </sc-for>
-<a href="#collection" class="tile" data-cursor="EXPLORE" style="position:relative;overflow:clip;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-height:320px;box-sizing:border-box;color:#F2EDE4;border-right:1px solid #2A2622;border-bottom:1px solid #2A2622;background:radial-gradient(80% 70% at 30% 20%,rgba(201,173,120,.16),transparent 70%),#100E0C"><span class="mono" style="position:absolute;top:22px;left:28px;color:#BDB6AA">10</span><span class="arr" style="position:absolute;top:18px;right:26px;color:#C9AD78;font-size:20px">→</span><span style="width:44px;height:44px;border:1px solid #C9AD78;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C9AD78;font-size:22px" aria-hidden="true">+</span><span class="serif nm" style="font-size:36px;line-height:1.05">All<br>families</span><span class="mono" style="color:#C9AD78">Browse every scent →</span></a>
+<a href="#collection" role="listitem" class="ap apall" data-cursor="EXPLORE" aria-label="All scent families">
+<span class="apsh" aria-hidden="true" style="background:radial-gradient(90% 80% at 30% 20%,rgba(201,173,120,.22),transparent 70%),#100E0C"></span>
+<span class="mono apno">10</span>
+<span class="serif apv" aria-hidden="true">All families</span>
+<span class="apc"><span class="mono apk">The full collection</span><span class="serif apn">All<br>families</span><span class="apt">Every scent, every bottle and decant</span><span class="apb mono">Browse everything <span class="ar">→</span></span></span>
+</a>
 </div>
 </div>
 </section>
@@ -632,6 +654,7 @@ class Component extends DCLogic {
       hp.addEventListener('animationend', (e) => { if (e.animationName === 'hfill') this.hgo('+1'); });
       let tx = null; hp.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true }); hp.addEventListener('touchend', (e) => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 50) this.hgo(d < 0 ? '+1' : '-1'); }, { passive: true });
       document.addEventListener('mousemove', (e) => { if (scrollY < innerHeight) { hp.style.setProperty('--mx', ((e.clientX / innerWidth - 0.5) * 2).toFixed(3)); hp.style.setProperty('--my', ((e.clientY / innerHeight - 0.5) * 2).toFixed(3)); } }, { passive: true }); } }
+    document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('.ap'); if (!a || !window.matchMedia('(hover: none)').matches) return; if (!a.classList.contains('on')) { e.preventDefault(); document.querySelectorAll('.ap.on').forEach((n) => n.classList.remove('on')); a.classList.add('on'); } });
     this.heavy = () => { if (this._hv || !this.alive) return; this._hv = 1; this.initStory(); this.initSmoke(); };
     { const t0 = performance.now(); let imgOk = false, shown = -1; const R = this.R, ease = (x) => 1 - Math.pow(1 - x, 3);
       try { const im = new Image(); im.src = 'assets/de52a0b6f1d241fa38bc11d41ebb34aa.jpg'; (im.decode ? im.decode() : Promise.resolve()).then(() => { imgOk = true; }, () => { imgOk = true; }); } catch (e) { imgOk = true; }
