@@ -656,7 +656,7 @@ class Component extends DCLogic {
       document.addEventListener('mousemove', (e) => { if (scrollY < innerHeight) { hp.style.setProperty('--mx', ((e.clientX / innerWidth - 0.5) * 2).toFixed(3)); hp.style.setProperty('--my', ((e.clientY / innerHeight - 0.5) * 2).toFixed(3)); } }, { passive: true }); } }
     document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('.ap'); if (!a || !window.matchMedia('(hover: none)').matches) return; if (!a.classList.contains('on')) { e.preventDefault(); document.querySelectorAll('.ap.on').forEach((n) => n.classList.remove('on')); a.classList.add('on'); } });
     this.heavy = () => { if (this._hv || !this.alive) return; this._hv = 1; this.initStory(); this.initSmoke(); };
-    { const t0 = performance.now(); let imgOk = false, shown = -1; const R = this.R, ease = (x) => 1 - Math.pow(1 - x, 3);
+    { const t0 = performance.now(); let imgOk = false, shown = -1; const R = { get preN1() { return document.querySelector('.pn1'); }, get preN2() { return document.querySelector('.pn2'); }, get preBar() { return document.querySelector('.pbar i'); } }, ease = (x) => 1 - Math.pow(1 - x, 3);
       try { const im = new Image(); im.src = 'assets/de52a0b6f1d241fa38bc11d41ebb34aa.jpg'; (im.decode ? im.decode() : Promise.resolve()).then(() => { imgOk = true; }, () => { imgOk = true; }); } catch (e) { imgOk = true; }
       const MIN = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 200 : 2400;
       const step = (now) => { if (!this.alive) return; const el = now - t0; let p = ease(Math.min(1, el / MIN)) * 100; if (!imgOk && el < 7000) p = Math.min(p, 92);
